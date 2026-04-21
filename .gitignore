@@ -1,0 +1,40 @@
+# Local tooling and project-specific directories
+.claude/
+.vtspec/
+inspirations/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test and coverage outputs
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+
+# Type checker and linter caches
+.mypy_cache/
+.ruff_cache/
+.pyre/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Logs and local temp files
+*.log
+tmp/
+temp/
