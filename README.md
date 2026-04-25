@@ -26,6 +26,7 @@ engine for trickier layouts, tables, and math.
 - [Installation](#installation)
 - [Quick Start](#quick-start)
 - [Working with Agents](#working-with-agents)
+- [Official Agent Skill](#official-agent-skill)
 - [CLI Reference](#cli-reference)
 - [How It Works](#how-it-works)
 - [Architecture](#architecture)
@@ -212,6 +213,25 @@ teach a fresh coding-agent session when to use it.
 If your agent supports skills, a good follow-up step is to install or register a
 `pdf2md` skill so future sessions can discover the tool and invoke it deliberately
 for PDF-reading tasks.
+
+## Official Agent Skill
+
+This repository includes an official agent skill definition in:
+
+```text
+skills/pdf2md/SKILL.md
+```
+
+The skill is written in English so it can be reused across environments and teams.
+It documents:
+
+- when an agent should reach for `pdf2md`,
+- preferred invocation patterns,
+- single-file and batch conversion workflows,
+- practical guidance for `stdout` vs `--output`.
+
+If your agent supports repository-backed or manually installed skills, use this file
+as the canonical `pdf2md` skill definition.
 
 ## CLI Reference
 
