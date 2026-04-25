@@ -131,7 +131,7 @@ def cache_read(cache_key: str) -> str | None:
         return None
 
     logger.info("Cache hit: %s", cache_key)
-    with open(target, "r", encoding="utf-8") as f:
+    with open(target, encoding="utf-8") as f:
         return f.read()
 
 

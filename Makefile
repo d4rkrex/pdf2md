@@ -1,7 +1,10 @@
-.PHONY: install format lint test check
+.PHONY: install install-high format lint test check
 
 install:
-	uv sync --all-extras
+	python3 -m pip install --user --break-system-packages .
+
+install-high:
+	python3 -m pip install --user --break-system-packages '.[high]'
 
 format:
 	uv run ruff format src tests

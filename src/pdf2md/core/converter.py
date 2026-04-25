@@ -42,11 +42,11 @@ def convert_high(pdf_path: str, pages: list[int] | None = None) -> str:
     try:
         from marker.converters.pdf import PdfConverter
         from marker.models import create_model_dict
-    except ImportError:
+    except ImportError as err:
         raise ImportError(
             "marker-pdf is required for high-quality mode. "
             "Install it with: pip install 'pdf2md[high]'"
-        )
+        ) from err
 
     logger.info("Converting with high-quality engine (marker)")
     converter = PdfConverter(artifact_dict=create_model_dict())

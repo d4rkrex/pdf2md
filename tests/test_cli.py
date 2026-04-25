@@ -4,9 +4,8 @@ Covers: Scenarios 001–003, 005, 006, 010, 013–015.
 External conversion libraries are mocked.
 """
 
-import sys
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 import pytest
 

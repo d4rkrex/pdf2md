@@ -1,6 +1,5 @@
 """Shared pytest fixtures for pdf2md tests."""
 
-import os
 from pathlib import Path
 
 import pytest

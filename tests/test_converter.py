@@ -12,7 +12,6 @@ import pytest
 
 from pdf2md.core.converter import convert, convert_fast, convert_high
 
-
 # ---------------------------------------------------------------------------
 # convert_fast — uses pymupdf4llm
 # ---------------------------------------------------------------------------

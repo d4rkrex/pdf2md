@@ -16,7 +16,8 @@ from unittest.mock import MagicMock
 import pytest
 
 from pdf2md.core.cache import cache_read, cache_write, ensure_cache_dir
-
+from pdf2md.core.validator import validate_input
+from tests.conftest import MINIMAL_PDF_BYTES
 
 # ---------------------------------------------------------------------------
 # AC-001 / SEC-001: Symlink in cache dir is rejected
@@ -104,14 +105,10 @@ class TestShellMetacharacters:
         """Supply a PDF with shell metacharacters in its name.
         Verify it's treated as a literal path — no shell expansion.
         """
-        from pdf2md.core.validator import validate_input
-
         # Create a file with metacharacters in name
         evil_name = "file$(id).pdf"
         evil_path = tmp_path / evil_name
         # Write valid PDF bytes
-        from tests.conftest import MINIMAL_PDF_BYTES
-
         evil_path.write_bytes(MINIMAL_PDF_BYTES)
         # validate_input should handle it as a literal path
         validate_input(str(evil_path))  # should not raise
@@ -125,9 +122,6 @@ class TestShellMetacharacters:
 
     def test_backtick_filename(self, tmp_path: Path) -> None:
         """Filename with backticks should not trigger command substitution."""
-        from tests.conftest import MINIMAL_PDF_BYTES
-        from pdf2md.core.validator import validate_input
-
         evil_path = tmp_path / "`whoami`.pdf"
         evil_path.write_bytes(MINIMAL_PDF_BYTES)
         validate_input(str(evil_path))  # should not raise
